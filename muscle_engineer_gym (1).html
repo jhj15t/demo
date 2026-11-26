@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUSCLE ENGINEER GYM | Precision Strength & Performance Club</title>
+    
+    <!-- Google Fonts: Oswald for bold display headings & Plus Jakarta Sans for clean body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Tailwind Configuration: Crimson Red, Pure White & Obsidian Charcoal Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandRed: '#DC2626',
+                        brandRedHover: '#B91C1C',
+                        brandRedLight: '#FEF2F2',
+                        pureWhite: '#FFFFFF',
+                        offWhite: '#F8FAFC',
+                        softGray: '#F1F5F9',
+                        inkDark: '#0F1115',
+                        inkCharcoal: '#1A1D24',
+                        inkMuted: '#4B5563'
+                    },
+                    fontFamily: {
+                        display: ['Oswald', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #0F1115;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DC2626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0F1115;
+        }
+
+        /* High-Energy Red & Charcoal Shadows */
+        .red-glow {
+            box-shadow: 0 12px 28px -5px rgba(220, 38, 38, 0.42);
+        }
+        .dark-glow {
+            box-shadow: 0 12px 28px -5px rgba(15, 17, 21, 0.25);
+        }
+
+        /* Crisp White Glass Navigation */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid #E2E8F0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Custom Range Input Styling for Calculator */
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: #E2E8F0;
+            height: 6px;
+            border-radius: 999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #DC2626;
+            border: 3px solid #0F1115;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(220, 38, 38, 0.45);
+        }
+
+        /* Reveal Animation on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brandRed selection:text-pureWhite">
+
+    <!-- ==========================================
+         1. STICKY WHITE, RED & CHARCOAL NAVIGATION BAR
+    =========================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-pureWhite/95 backdrop-blur-md border-b border-gray-200/80 transition-all duration-300 py-3.5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-brandRed flex items-center justify-center text-pureWhite font-display font-bold text-2xl tracking-tighter border-2 border-inkDark shadow-md transform group-hover:rotate-3 transition-transform">
+                        ME
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-xl sm:text-2xl tracking-tight leading-none text-inkDark uppercase">MUSCLE ENGINEER</span>
+                        <span class="text-[10px] font-extrabold tracking-[0.26em] text-brandRed uppercase mt-0.5">GYM &bull; DHAKA</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-inkDark">
+                    <a href="#programs" class="hover:text-brandRed transition-colors">Programs</a>
+                    <a href="#schedule" class="hover:text-brandRed transition-colors">Schedule</a>
+                    <a href="#calculator" class="hover:text-brandRed transition-colors">Macro & BMI</a>
+                    <a href="#trainers" class="hover:text-brandRed transition-colors">Coaches</a>
+                    <a href="#membership" class="hover:text-brandRed transition-colors">Membership</a>
+                </nav>
+
+                <!-- Action CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openBookingModal('7-Day Free Trial')" class="hidden sm:inline-flex items-center gap-2 bg-brandRed hover:bg-brandRedHover text-pureWhite font-bold text-sm px-5 py-2.5 rounded-xl red-glow transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                        <span>Free Trial</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-pureWhite"></i>
+                    </button>
+
+                    <!-- Mobile Hamburger Trigger -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-softGray border border-gray-200 text-inkDark hover:text-brandRed">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 p-5 rounded-2xl bg-pureWhite border-2 border-inkDark shadow-xl space-y-4">
+                <a href="#programs" class="mobile-link block text-base font-bold text-inkDark hover:text-brandRed">Programs</a>
+                <a href="#schedule" class="mobile-link block text-base font-bold text-inkDark hover:text-brandRed">Class Schedule</a>
+                <a href="#calculator" class="mobile-link block text-base font-bold text-inkDark hover:text-brandRed">Macro & BMI Calculator</a>
+                <a href="#trainers" class="mobile-link block text-base font-bold text-inkDark hover:text-brandRed">Certified Coaches</a>
+                <a href="#membership" class="mobile-link block text-base font-bold text-inkDark hover:text-brandRed">Membership Plans (৳)</a>
+                <div class="pt-3 border-t border-gray-100">
+                    <button onclick="openBookingModal('7-Day Free Trial')" class="w-full bg-brandRed text-pureWhite font-bold py-3 rounded-xl flex items-center justify-center gap-2">
+                        <span>Claim 7-Day Free Trial</span>
+                        <i data-lucide="zap" class="w-4 h-4 text-pureWhite"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. DRAMATIC FULL-BLEED HERO BANNER (RED, WHITE & OBSIDIAN)
+    =========================================== -->
+    <section class="relative min-h-[92vh] flex items-center pt-28 pb-16 bg-inkDark overflow-hidden">
+        <!-- High-Resolution Full-Bleed Dark Gym Banner Image -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=85" 
+                onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/0F1115/DC2626?text=MUSCLE+ENGINEER+GYM';"
+                alt="Muscle Engineer Gym Heavy Barbell & Dumbbell Arena" 
+                class="w-full h-full object-cover object-center scale-105 opacity-45"
+            >
+            <!-- Dramatic Obsidian & Crimson Gradient Overlays -->
+            <div class="absolute inset-0 bg-gradient-to-r from-inkDark via-inkDark/90 to-inkDark/45"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-inkDark via-transparent to-inkDark/60"></div>
+            <div class="absolute -right-24 top-1/4 w-[520px] h-[520px] bg-brandRed/25 rounded-full blur-[130px] pointer-events-none"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Hero Banner Typography & CTAs -->
+                <div class="lg:col-span-8">
+                    <!-- Quick Highlight Badges -->
+                    <div class="flex flex-wrap items-center gap-2.5 mb-7">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandRed text-pureWhite text-xs font-extrabold tracking-wider uppercase shadow-lg">
+                            <span class="w-2 h-2 rounded-full bg-pureWhite animate-ping"></span>
+                            Banani Flagship &bull; Open Now
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-pureWhite/10 backdrop-blur-md border border-pureWhite/20 text-pureWhite text-xs font-bold uppercase tracking-wider">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brandRed"></i>
+                            Competition-Grade Racks
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-pureWhite/10 backdrop-blur-md border border-pureWhite/20 text-pureWhite text-xs font-bold uppercase tracking-wider">
+                            <i data-lucide="flame" class="w-3.5 h-3.5 text-brandRed"></i>
+                            Free Body Audit
+                        </span>
+                    </div>
+
+                    <!-- Main Display Headline -->
+                    <h1 class="font-display font-bold text-5xl sm:text-7xl lg:text-[5.5rem] uppercase tracking-tight leading-[0.94] text-pureWhite mb-6">
+                        ENGINEER YOUR <br>
+                        <span class="text-brandRed">STRONGEST</span>
+                        <span class="inline-block border-b-4 border-brandRed pb-1 text-pureWhite">PHYSIQUE</span>
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-base sm:text-xl text-gray-300 max-w-2xl leading-relaxed mb-9 font-medium">
+                        Welcome to <strong class="text-pureWhite">Muscle Engineer Gym</strong>—Dhaka's premier strength &amp; athletic performance club. Heavy calibrated iron, high-intensity turf zones, science-backed hypertrophy coaching, and luxury recovery.
+                    </p>
+
+                    <!-- Dual Interactive CTAs -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-14">
+                        <button onclick="openBookingModal('7-Day Free Trial')" class="bg-brandRed hover:bg-brandRedHover text-pureWhite font-extrabold text-base px-8 py-4 rounded-xl red-glow transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 cursor-pointer">
+                            <span>Claim 7-Day Free Trial</span>
+                            <i data-lucide="flame" class="w-5 h-5 text-pureWhite"></i>
+                        </button>
+                        <a href="#membership" class="bg-pureWhite hover:bg-softGray text-inkDark font-extrabold text-base px-8 py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2.5">
+                            <span>View Plans (From ৳2,500)</span>
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-brandRed"></i>
+                        </a>
+                    </div>
+
+                    <!-- Key Facility Stats Bar -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-pureWhite/15">
+                        <div>
+                            <div class="font-display font-bold text-3xl sm:text-4xl text-pureWhite">15,000<span class="text-brandRed">+</span></div>
+                            <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mt-1">Sq Ft Training Floor</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-3xl sm:text-4xl text-pureWhite">6<span class="text-brandRed">AM</span>–11<span class="text-brandRed">PM</span></div>
+                            <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mt-1">Daily Open Hours</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-3xl sm:text-4xl text-pureWhite">35<span class="text-brandRed">+</span></div>
+                            <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mt-1">Certified Coaches</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-3xl sm:text-4xl text-pureWhite">1,800<span class="text-brandRed">+</span></div>
+                            <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mt-1">Active Members</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Floating Membership & Free Audit Spotlight Card -->
+                <div class="lg:col-span-4">
+                    <div class="bg-inkCharcoal/90 backdrop-blur-xl border border-pureWhite/15 rounded-3xl p-7 shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-1.5 bg-brandRed"></div>
+                        
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-md bg-brandRed/20 border border-brandRed/40 text-brandRed text-xs font-extrabold uppercase tracking-wider">
+                                Limited Offer
+                            </span>
+                            <span class="text-xs font-bold text-gray-400 uppercase">Banani, Dhaka</span>
+                        </div>
+
+                        <h2 class="font-display font-bold text-3xl uppercase text-pureWhite leading-tight mb-2">
+                            MEMBERSHIPS STARTING AT <span class="text-brandRed">৳2,500</span><span class="text-sm font-sans text-gray-300">/MO</span>
+                        </h2>
+                        <p class="text-sm text-gray-300 leading-relaxed mb-6">
+                            Start with a complimentary InBody scan, posture assessment, and custom workout roadmap with our head coaches.
+                        </p>
+
+                        <ul class="space-y-3 text-xs sm:text-sm text-gray-200 font-semibold mb-7">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brandRed shrink-0"></i>
+                                <span>Olympic Lifting Platforms &amp; Calibrated Plates</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brandRed shrink-0"></i>
+                                <span>Dedicated Ladies Training Hours (11 AM – 3 PM)</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brandRed shrink-0"></i>
+                                <span>Steam Sauna, Digital Lockers &amp; Protein Bar</span>
+                            </li>
+                        </ul>
+
+                        <button onclick="openBookingModal('Free Body Scan & Consultation')" class="w-full bg-pureWhite hover:bg-brandRed text-inkDark hover:text-pureWhite font-extrabold text-sm uppercase tracking-wider py-4 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md">
+                            <span>Book Free Body Audit</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. TRAINING PROGRAMS / DISCIPLINES
+    =========================================== -->
+    <section id="programs" class="py-24 bg-offWhite border-y border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header & Filter Tabs -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal">
+                <div>
+                    <span class="inline-block bg-brandRed text-pureWhite font-bold text-xs uppercase tracking-[0.22em] px-3 py-1 rounded-md">Training Disciplines</span>
+                    <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-inkDark mt-3">
+                        ENGINEERED FOR PEAK PERFORMANCE
+                    </h2>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="program-filters" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="program-tab active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-brandRed text-pureWhite shadow-sm transition-all cursor-pointer">All Disciplines</button>
+                    <button data-filter="strength" class="program-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-pureWhite text-inkDark border border-gray-200 hover:border-brandRed transition-all cursor-pointer">Strength & Hypertrophy</button>
+                    <button data-filter="conditioning" class="program-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-pureWhite text-inkDark border border-gray-200 hover:border-brandRed transition-all cursor-pointer">HIIT & Combat</button>
+                    <button data-filter="recovery" class="program-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-pureWhite text-inkDark border border-gray-200 hover:border-brandRed transition-all cursor-pointer">Recovery & 1-on-1</button>
+                </div>
+            </div>
+
+            <!-- Programs Grid -->
+            <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 reveal">
+                <!-- Injected dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. INTERACTIVE WEEKLY CLASS SCHEDULE
+    =========================================== -->
+    <section id="schedule" class="py-24 bg-pureWhite">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="inline-block bg-inkDark text-pureWhite font-extrabold text-xs uppercase tracking-[0.22em] px-3.5 py-1 rounded-md">Live Timetable</span>
+                <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-inkDark mt-3">
+                    RESERVE YOUR TRAINING SLOT
+                </h2>
+                <p class="text-inkMuted text-sm sm:text-base mt-3 font-medium">
+                    Small-group capped sessions ensure personal form correction and zero equipment wait time.
+                </p>
+            </div>
+
+            <!-- Day of Week Selector Tabs (Sat - Fri Bangladesh Week) -->
+            <div class="flex flex-wrap justify-center gap-2 mb-6 reveal" id="day-tabs">
+                <!-- Day buttons rendered via JS -->
+            </div>
+
+            <!-- Category Sub-filter -->
+            <div class="flex flex-wrap justify-center items-center gap-3 mb-10 reveal">
+                <span class="text-xs font-extrabold text-inkDark uppercase tracking-wider">Filter Discipline:</span>
+                <select id="schedule-category-filter" class="bg-softGray border-2 border-gray-200 text-inkDark text-sm font-bold rounded-xl px-4 py-2.5 focus:outline-none focus:border-brandRed">
+                    <option value="ALL">All Classes</option>
+                    <option value="Strength">Strength & Hypertrophy</option>
+                    <option value="HIIT">Metabolic HIIT</option>
+                    <option value="Combat">Boxing & Combat</option>
+                    <option value="Recovery">Mobility & Stretching</option>
+                </select>
+            </div>
+
+            <!-- Schedule List Container -->
+            <div id="schedule-list" class="space-y-4 reveal">
+                <!-- Interactive schedule rows injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. INTERACTIVE BMI & CALORIE/MACRO CALCULATOR
+    =========================================== -->
+    <section id="calculator" class="py-24 bg-offWhite border-y border-gray-200/80 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal">
+                
+                <!-- Left Column: Inputs -->
+                <div class="lg:col-span-7 bg-pureWhite border-2 border-gray-200 rounded-3xl p-6 sm:p-10 shadow-lg">
+                    <span class="inline-block bg-brandRed text-pureWhite font-bold text-xs uppercase tracking-[0.22em] px-3 py-1 rounded-md">Nutrition & Diagnostics</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight text-inkDark mt-3 mb-2">
+                        PRECISION BMI & MACRO CALCULATOR
+                    </h2>
+                    <p class="text-inkMuted text-sm mb-8 font-medium">
+                        Calculate your daily calorie target and exact Protein, Carbs, and Fat intake tailored to your body metrics.
+                    </p>
+
+                    <div class="space-y-6">
+                        <!-- Gender & Goal Row -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-inkDark mb-2">Biological Sex</label>
+                                <div class="grid grid-cols-2 gap-2 bg-softGray p-1.5 rounded-xl border border-gray-200">
+                                    <button type="button" onclick="setCalcGender('male')" id="btn-male" class="calc-gender-btn py-2 rounded-lg text-sm font-extrabold bg-brandRed text-pureWhite transition-all cursor-pointer">Male</button>
+                                    <button type="button" onclick="setCalcGender('female')" id="btn-female" class="calc-gender-btn py-2 rounded-lg text-sm font-bold text-inkMuted hover:text-inkDark transition-all cursor-pointer">Female</button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-inkDark mb-2">Fitness Goal</label>
+                                <select id="calc-goal" onchange="calculateMetrics()" class="w-full bg-softGray border border-gray-200 text-inkDark text-sm font-bold rounded-xl px-4 py-3 focus:outline-none focus:border-brandRed">
+                                    <option value="cut">Fat Loss / Lean Cut (-20%)</option>
+                                    <option value="maintain" selected>Athletic Recomp / Maintenance</option>
+                                    <option value="bulk">Muscle Gain / Lean Bulk (+15%)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Sliders for Age, Height, Weight -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2">
+                            <!-- Age -->
+                            <div class="bg-softGray p-4 rounded-2xl border border-gray-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs text-inkMuted uppercase font-extrabold">Age</span>
+                                    <span id="val-age" class="font-display font-bold text-xl text-brandRed">26 yrs</span>
+                                </div>
+                                <input type="range" id="input-age" min="16" max="75" value="26" oninput="calculateMetrics()" class="w-full">
+                            </div>
+
+                            <!-- Height -->
+                            <div class="bg-softGray p-4 rounded-2xl border border-gray-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs text-inkMuted uppercase font-extrabold">Height</span>
+                                    <span id="val-height" class="font-display font-bold text-xl text-brandRed">175 cm</span>
+                                </div>
+                                <input type="range" id="input-height" min="140" max="220" value="175" oninput="calculateMetrics()" class="w-full">
+                            </div>
+
+                            <!-- Weight -->
+                            <div class="bg-softGray p-4 rounded-2xl border border-gray-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs text-inkMuted uppercase font-extrabold">Weight</span>
+                                    <span id="val-weight" class="font-display font-bold text-xl text-brandRed">74 kg</span>
+                                </div>
+                                <input type="range" id="input-weight" min="40" max="160" value="74" oninput="calculateMetrics()" class="w-full">
+                            </div>
+                        </div>
+
+                        <!-- Activity Level -->
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-inkDark mb-2">Weekly Workout Frequency</label>
+                            <select id="calc-activity" onchange="calculateMetrics()" class="w-full bg-softGray border border-gray-200 text-inkDark text-sm font-bold rounded-xl px-4 py-3 focus:outline-none focus:border-brandRed">
+                                <option value="1.375">Light (1–2 workouts / week)</option>
+                                <option value="1.55" selected>Moderate Athlete (3–5 workouts / week)</option>
+                                <option value="1.725">High Intensity (6–7 workouts / week)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live Diagnostic Output Card (Bold Red, White & Obsidian) -->
+                <div class="lg:col-span-5 bg-inkDark text-pureWhite border-2 border-brandRed rounded-3xl p-6 sm:p-10 relative shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-pureWhite/15 pb-6 mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-gray-400">Body Mass Index (BMI)</span>
+                            <div class="flex items-baseline gap-3 mt-1">
+                                <span id="res-bmi" class="font-display font-bold text-5xl text-pureWhite">24.2</span>
+                                <span id="res-bmi-status" class="px-3 py-1 rounded-full text-xs font-extrabold bg-brandRed text-pureWhite">Optimal Athletic</span>
+                            </div>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-brandRed text-pureWhite flex items-center justify-center shadow-md">
+                            <i data-lucide="activity" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+
+                    <!-- Daily Calorie Target -->
+                    <div class="mb-8">
+                        <span class="text-xs font-bold uppercase tracking-widest text-gray-400">Daily Calorie Target</span>
+                        <div class="flex items-baseline gap-2 mt-1">
+                            <span id="res-calories" class="font-display font-bold text-5xl sm:text-6xl text-pureWhite">2,610</span>
+                            <span class="text-sm font-bold text-brandRed uppercase">kcal / day</span>
+                        </div>
+                    </div>
+
+                    <!-- Macro Breakdown Grid -->
+                    <div class="grid grid-cols-3 gap-3 mb-8">
+                        <div class="bg-pureWhite text-inkDark rounded-2xl p-4 text-center shadow-md">
+                            <div class="text-xs text-inkMuted uppercase font-extrabold">Protein</div>
+                            <div id="res-protein" class="font-display font-bold text-2xl text-brandRed mt-1">163g</div>
+                            <div class="text-[11px] font-bold text-inkDark mt-0.5">Muscle Repair</div>
+                        </div>
+                        <div class="bg-pureWhite text-inkDark rounded-2xl p-4 text-center shadow-md">
+                            <div class="text-xs text-inkMuted uppercase font-extrabold">Carbs</div>
+                            <div id="res-carbs" class="font-display font-bold text-2xl text-inkDark mt-1">314g</div>
+                            <div class="text-[11px] font-bold text-inkMuted mt-0.5">Energy Fuel</div>
+                        </div>
+                        <div class="bg-pureWhite text-inkDark rounded-2xl p-4 text-center shadow-md">
+                            <div class="text-xs text-inkMuted uppercase font-extrabold">Fats</div>
+                            <div id="res-fats" class="font-display font-bold text-2xl text-inkDark mt-1">78g</div>
+                            <div class="text-[11px] font-bold text-inkMuted mt-0.5">Hormone Health</div>
+                        </div>
+                    </div>
+
+                    <button onclick="openBookingModal('Free Body Scan & Diet Plan')" class="w-full bg-brandRed hover:bg-brandRedHover text-pureWhite font-extrabold py-4 rounded-xl red-glow transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Get Free Trainer Diet Consultation</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. CERTIFIED COACHES SHOWCASE
+    =========================================== -->
+    <section id="trainers" class="py-24 bg-pureWhite">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 reveal">
+                <div>
+                    <span class="inline-block bg-inkDark text-pureWhite font-extrabold text-xs uppercase tracking-[0.22em] px-3.5 py-1 rounded-md">Coaching Roster</span>
+                    <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-inkDark mt-3">
+                        TRAIN WITH CERTIFIED ENGINEERS
+                    </h2>
+                </div>
+                <p class="text-inkMuted text-sm sm:text-base max-w-md mt-3 md:mt-0 font-medium">
+                    Our coaches combine exercise science, hypertrophy programming, and competitive athletics.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+                <!-- Coach 1 -->
+                <div class="group bg-pureWhite border-2 border-gray-200 hover:border-brandRed rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-72 overflow-hidden bg-softGray">
+                        <img 
+                            src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x800/0F1115/DC2626?text=TANVIR+AHMED';"
+                            alt="Tanvir Ahmed" 
+                            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-inkDark text-pureWhite border border-pureWhite/20 text-xs font-extrabold shadow">
+                            CSCS • 10 Yrs Exp
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl uppercase text-inkDark">Tanvir Ahmed</h3>
+                            <p class="text-brandRed text-xs font-extrabold uppercase tracking-wider mt-0.5">Head of Strength & Hypertrophy</p>
+                            <p class="text-inkMuted text-sm mt-3 leading-relaxed">
+                                National powerlifting medalist specializing in muscle hypertrophy, deadlift mechanics, and progressive overload.
+                            </p>
+                        </div>
+                        <button onclick="openBookingModal('1-on-1 Session with Tanvir Ahmed')" class="mt-6 w-full py-3 rounded-xl bg-softGray group-hover:bg-brandRed text-inkDark group-hover:text-pureWhite font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer">
+                            Book Assessment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coach 2 -->
+                <div class="group bg-pureWhite border-2 border-gray-200 hover:border-brandRed rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-72 overflow-hidden bg-softGray">
+                        <img 
+                            src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x800/0F1115/DC2626?text=NADIA+ISLAM';"
+                            alt="Nadia Islam" 
+                            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-inkDark text-pureWhite border border-pureWhite/20 text-xs font-extrabold shadow">
+                            ACE-CPT • 7 Yrs Exp
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl uppercase text-inkDark">Nadia Islam</h3>
+                            <p class="text-brandRed text-xs font-extrabold uppercase tracking-wider mt-0.5">Fat Loss & Metabolic HIIT</p>
+                            <p class="text-inkMuted text-sm mt-3 leading-relaxed">
+                                Conditioning specialist creating high-energy metabolic circuits and sustainable body transformation programs.
+                            </p>
+                        </div>
+                        <button onclick="openBookingModal('1-on-1 Session with Nadia Islam')" class="mt-6 w-full py-3 rounded-xl bg-softGray group-hover:bg-brandRed text-inkDark group-hover:text-pureWhite font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer">
+                            Book Assessment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coach 3 -->
+                <div class="group bg-pureWhite border-2 border-gray-200 hover:border-brandRed rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-72 overflow-hidden bg-softGray">
+                        <img 
+                            src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x800/0F1115/DC2626?text=RAFID+HASAN';"
+                            alt="Rafid Hasan" 
+                            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-inkDark text-pureWhite border border-pureWhite/20 text-xs font-extrabold shadow">
+                            Combat Pro • 8 Yrs Exp
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl uppercase text-inkDark">Rafid Hasan</h3>
+                            <p class="text-brandRed text-xs font-extrabold uppercase tracking-wider mt-0.5">Boxing & Functional Conditioning</p>
+                            <p class="text-inkMuted text-sm mt-3 leading-relaxed">
+                                Striking and agility coach blending technical boxing drills with explosive core stamina training.
+                            </p>
+                        </div>
+                        <button onclick="openBookingModal('1-on-1 Session with Rafid Hasan')" class="mt-6 w-full py-3 rounded-xl bg-softGray group-hover:bg-brandRed text-inkDark group-hover:text-pureWhite font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer">
+                            Book Assessment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coach 4 -->
+                <div class="group bg-pureWhite border-2 border-gray-200 hover:border-brandRed rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-72 overflow-hidden bg-softGray">
+                        <img 
+                            src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x800/0F1115/DC2626?text=FARHANA+KABIR';"
+                            alt="Farhana Kabir" 
+                            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-inkDark text-pureWhite border border-pureWhite/20 text-xs font-extrabold shadow">
+                            DPT • Mobility Specialist
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl uppercase text-inkDark">Farhana Kabir</h3>
+                            <p class="text-brandRed text-xs font-extrabold uppercase tracking-wider mt-0.5">Injury Rehab & Mobility Coach</p>
+                            <p class="text-inkMuted text-sm mt-3 leading-relaxed">
+                                Sports physiotherapist guiding posture alignment, joint longevity, and pain-free heavy lifting.
+                            </p>
+                        </div>
+                        <button onclick="openBookingModal('1-on-1 Session with Farhana Kabir')" class="mt-6 w-full py-3 rounded-xl bg-softGray group-hover:bg-brandRed text-inkDark group-hover:text-pureWhite font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer">
+                            Book Assessment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         7. MEMBERSHIP TIERS & BILLING TOGGLE (IN ৳ BDT)
+    =========================================== -->
+    <section id="membership" class="py-24 bg-offWhite border-t border-gray-200/80 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="inline-block bg-brandRed text-pureWhite font-bold text-xs uppercase tracking-[0.22em] px-3.5 py-1 rounded-md">Membership Plans (BDT)</span>
+                <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-inkDark mt-3">
+                    INVEST IN YOUR TRANSFORMATION
+                </h2>
+                <p class="text-inkMuted text-sm sm:text-base mt-3 font-medium">
+                    Transparent Bangladeshi Taka (৳) pricing. Zero hidden fees. Switch or upgrade tiers anytime.
+                </p>
+
+                <!-- Monthly / Annual Billing Toggle -->
+                <div class="inline-flex items-center gap-2 bg-pureWhite border-2 border-gray-200 p-1.5 rounded-2xl mt-8 shadow-sm">
+                    <button id="bill-monthly" onclick="setBillingCycle('monthly')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-brandRed text-pureWhite transition-all cursor-pointer">
+                        Monthly Billing
+                    </button>
+                    <button id="bill-annual" onclick="setBillingCycle('annual')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-inkDark hover:text-brandRed transition-all flex items-center gap-2 cursor-pointer">
+                        <span>Annual Billing</span>
+                        <span class="px-2 py-0.5 rounded-full bg-inkDark text-pureWhite text-[10px] font-extrabold uppercase">Save 20%</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3-Column Pricing Grid in Bangladeshi Taka (৳) -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch reveal">
+                
+                <!-- Tier 1: Standard Floor Access -->
+                <div class="bg-pureWhite border-2 border-gray-200 rounded-3xl p-8 flex flex-col justify-between shadow-sm hover:border-inkDark transition-all">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-display font-bold text-2xl uppercase tracking-wide text-inkDark">Standard</span>
+                            <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-softGray text-inkMuted">Gym Floor</span>
+                        </div>
+                        <p class="text-inkMuted text-sm mb-6 font-medium">Full daily access to our strength floor, free weights, cardio zone, and locker facilities.</p>
+                        
+                        <div class="flex items-baseline gap-1.5 mb-8">
+                            <span class="font-display font-bold text-5xl text-inkDark price-amount" data-monthly="2,500" data-annual="2,000">৳2,500</span>
+                            <span class="text-sm font-bold text-inkMuted">/ month</span>
+                        </div>
+
+                        <ul class="space-y-4 text-sm font-medium text-inkDark mb-8">
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brandRed shrink-0"></i>
+                                <span>Full Strength & Cardio Floor Access (6 AM – 11 PM)</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brandRed shrink-0"></i>
+                                <span>1 Complimentary Body Composition Assessment</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brandRed shrink-0"></i>
+                                <span>Digital Locker & Shower Facilities</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-400">
+                                <i data-lucide="x-circle" class="w-5 h-5 shrink-0"></i>
+                                <span>Unlimited Group HIIT & Boxing Classes</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-400">
+                                <i data-lucide="x-circle" class="w-5 h-5 shrink-0"></i>
+                                <span>Steam Sauna & Recovery Zone</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPlan('Standard (৳2,500/mo)')" class="w-full py-4 rounded-xl bg-softGray hover:bg-inkDark text-inkDark hover:text-pureWhite font-extrabold text-sm uppercase tracking-wider transition-all cursor-pointer">
+                        Select Standard Plan
+                    </button>
+                </div>
+
+                <!-- Tier 2: Pro Performance (Most Popular - Crimson Red & Charcoal Highlight) -->
+                <div class="bg-pureWhite border-4 border-brandRed rounded-3xl p-8 flex flex-col justify-between relative shadow-2xl lg:-translate-y-3">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-inkDark text-pureWhite border-2 border-brandRed text-xs font-extrabold uppercase tracking-widest px-4 py-1 rounded-full shadow">
+                        Most Popular
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-display font-bold text-2xl uppercase tracking-wide text-inkDark">Pro Athlete</span>
+                            <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-brandRed text-pureWhite">All Classes + Sauna</span>
+                        </div>
+                        <p class="text-inkMuted text-sm mb-6 font-medium">Complete training experience combining unlimited studio classes, steam sauna, and monthly progress audits.</p>
+                        
+                        <div class="flex items-baseline gap-1.5 mb-8">
+                            <span class="font-display font-bold text-5xl text-brandRed price-amount" data-monthly="4,500" data-annual="3,600">৳4,500</span>
+                            <span class="text-sm font-bold text-inkMuted">/ month</span>
+                        </div>
+
+                        <ul class="space-y-4 text-sm font-semibold text-inkDark mb-8">
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brandRed shrink-0"></i>
+                                <span>Everything in Standard Membership</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brandRed shrink-0"></i>
+                                <span>Unlimited HIIT, Strength & Boxing Group Classes</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brandRed shrink-0"></i>
+                                <span>Unlimited Steam Sauna & Recovery Lounge</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brandRed shrink-0"></i>
+                                <span>Monthly Body Scan & Custom Diet Chart</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brandRed shrink-0"></i>
+                                <span>2 Free Guest Passes Every Month</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPlan('Pro Athlete (৳4,500/mo)')" class="w-full py-4 rounded-xl bg-brandRed hover:bg-brandRedHover text-pureWhite font-extrabold text-sm uppercase tracking-wider red-glow transition-all cursor-pointer">
+                        Select Pro Athlete
+                    </button>
+                </div>
+
+                <!-- Tier 3: Elite VIP -->
+                <div class="bg-pureWhite border-2 border-gray-200 rounded-3xl p-8 flex flex-col justify-between shadow-sm hover:border-inkDark transition-all">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-display font-bold text-2xl uppercase tracking-wide text-inkDark">Elite VIP</span>
+                            <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-inkDark text-pureWhite">1-on-1 Coaching</span>
+                        </div>
+                        <p class="text-inkMuted text-sm mb-6 font-medium">Dedicated personal trainer sessions, bespoke macro coaching, reserved locker, and post-workout protein shakes.</p>
+                        
+                        <div class="flex items-baseline gap-1.5 mb-8">
+                            <span class="font-display font-bold text-5xl text-inkDark price-amount" data-monthly="8,000" data-annual="6,400">৳8,000</span>
+                            <span class="text-sm font-bold text-inkMuted">/ month</span>
+                        </div>
+
+                        <ul class="space-y-4 text-sm font-medium text-inkDark mb-8">
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brandRed shrink-0"></i>
+                                <span>Everything in Pro Athlete Tier</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brandRed shrink-0"></i>
+                                <span>8 Private 1-on-1 Personal Training Sessions / Mo</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brandRed shrink-0"></i>
+                                <span>Dedicated Private Locker & Towel Service</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brandRed shrink-0"></i>
+                                <span>Bi-Weekly Coach Nutrition Adjustments</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brandRed shrink-0"></i>
+                                <span>Complimentary Post-Workout Whey Shake</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPlan('Elite VIP (৳8,000/mo)')" class="w-full py-4 rounded-xl bg-inkDark hover:bg-brandRed text-pureWhite font-extrabold text-sm uppercase tracking-wider transition-all cursor-pointer">
+                        Select Elite VIP
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         8. HIGH-CONTRAST FOOTER (DHAKA FLAGSHIP)
+    =========================================== -->
+    <footer class="bg-inkDark text-pureWhite border-t-4 border-brandRed pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-pureWhite/10">
+                
+                <!-- Brand & Bio -->
+                <div class="space-y-4">
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brandRed border border-pureWhite/25 flex items-center justify-center text-pureWhite font-display font-bold text-xl">ME</div>
+                        <span class="font-display font-bold text-xl tracking-wider text-pureWhite uppercase">MUSCLE ENGINEER GYM</span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Dhaka's premier strength and athletic performance center. Precision equipment, certified coaches, and real measurable results.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="#programs" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-pureWhite/5 border border-pureWhite/10 hover:border-brandRed text-gray-300 hover:text-brandRed flex items-center justify-center transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#programs" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-pureWhite/5 border border-pureWhite/10 hover:border-brandRed text-gray-300 hover:text-brandRed flex items-center justify-center transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#programs" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-pureWhite/5 border border-pureWhite/10 hover:border-brandRed text-gray-300 hover:text-brandRed flex items-center justify-center transition-colors">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Dhaka Flagship Location -->
+                <div>
+                    <h4 class="font-display font-bold text-lg uppercase tracking-wider text-pureWhite mb-4">Dhaka Flagship</h4>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brandRed shrink-0 mt-1"></i>
+                            <span>House 42, Road 11, Banani,<br>Dhaka 1213, Bangladesh</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-brandRed shrink-0"></i>
+                            <span>+880 1711-000000</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-brandRed shrink-0"></i>
+                            <span>join@muscleengineergym.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Club Hours -->
+                <div>
+                    <h4 class="font-display font-bold text-lg uppercase tracking-wider text-pureWhite mb-4">Training Hours</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-300">
+                        <li class="flex justify-between">
+                            <span>Saturday – Thursday</span>
+                            <span class="text-pureWhite font-bold">06:00 AM – 11:00 PM</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Friday Hours</span>
+                            <span class="text-pureWhite font-semibold">03:00 PM – 10:00 PM</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Ladies Dedicated Slot</span>
+                            <span class="text-brandRed font-bold">11:00 AM – 03:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Signup -->
+                <div>
+                    <h4 class="font-display font-bold text-lg uppercase tracking-wider text-pureWhite mb-4">Fitness Tips & Offers</h4>
+                    <p class="text-gray-400 text-sm mb-4">Get free workout routines, Bangladeshi diet charts, and seasonal membership discounts.</p>
+                    <form id="newsletter-form" onsubmit="handleNewsletter(event)" class="space-y-2.5">
+                        <input type="email" required placeholder="Enter your email" class="w-full bg-pureWhite/10 border border-pureWhite/15 rounded-xl px-4 py-3 text-sm text-pureWhite placeholder-gray-400 focus:outline-none focus:border-brandRed">
+                        <button type="submit" class="w-full bg-brandRed hover:bg-brandRedHover text-pureWhite font-extrabold text-xs uppercase tracking-wider py-3 rounded-xl transition-all cursor-pointer">
+                            Subscribe Now
+                        </button>
+                    </form>
+                    <p id="newsletter-msg" class="text-xs text-brandRed font-bold mt-2 hidden">Subscribed to Muscle Engineer Gym updates!</p>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+                <p>&copy; 2026 MUSCLE ENGINEER GYM. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#membership" class="hover:text-pureWhite transition-colors">Privacy Policy</a>
+                    <a href="#membership" class="hover:text-pureWhite transition-colors">Gym Rules</a>
+                    <a href="#membership" class="hover:text-pureWhite transition-colors">Terms of Membership</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         9. INTERACTIVE BOOKING / MEMBERSHIP MODAL
+    =========================================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-inkDark/85 backdrop-blur-sm">
+        <div class="bg-pureWhite border-2 border-brandRed rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl transform transition-all">
+            <!-- Close Button -->
+            <button onclick="closeBookingModal()" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-softGray text-inkDark hover:bg-brandRed hover:text-pureWhite flex items-center justify-center transition-colors cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Form State -->
+            <div id="modal-form-view">
+                <span class="inline-block px-3 py-1 rounded-md bg-brandRed text-pureWhite text-xs font-extrabold uppercase tracking-wider mb-3">
+                    Muscle Engineer Pass
+                </span>
+                <h3 id="modal-title" class="font-display font-bold text-3xl uppercase text-inkDark">
+                    CLAIM YOUR 7-DAY FREE TRIAL
+                </h3>
+                <p class="text-inkMuted text-sm mt-1 mb-6 font-medium">
+                    Fill in your details below. Our front-desk team will activate your trial pass or membership immediately.
+                </p>
+
+                <form id="booking-form" onsubmit="submitBookingForm(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-inkDark mb-1.5">Full Name</label>
+                        <input type="text" id="lead-name" required placeholder="e.g. Tariqul Islam" class="w-full bg-softGray border border-gray-200 rounded-xl px-4 py-3 text-sm font-semibold text-inkDark focus:outline-none focus:border-brandRed">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-inkDark mb-1.5">Email Address</label>
+                            <input type="email" id="lead-email" required placeholder="tariq@email.com" class="w-full bg-softGray border border-gray-200 rounded-xl px-4 py-3 text-sm font-semibold text-inkDark focus:outline-none focus:border-brandRed">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-inkDark mb-1.5">Mobile Number (BD)</label>
+                            <input type="tel" id="lead-phone" required placeholder="017XX-XXXXXX" class="w-full bg-softGray border border-gray-200 rounded-xl px-4 py-3 text-sm font-semibold text-inkDark focus:outline-none focus:border-brandRed">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-inkDark mb-1.5">Selected Plan / Trial</label>
+                        <select id="lead-plan" class="w-full bg-softGray border border-gray-200 rounded-xl px-4 py-3 text-sm font-bold text-inkDark focus:outline-none focus:border-brandRed">
+                            <option value="7-Day Free Trial">7-Day Free Trial Pass (৳0)</option>
+                            <option value="Standard (৳2,500/mo)">Standard Membership — ৳2,500 / month</option>
+                            <option value="Pro Athlete (৳4,500/mo)">Pro Athlete Membership — ৳4,500 / month</option>
+                            <option value="Elite VIP (৳8,000/mo)">Elite VIP Membership — ৳8,000 / month</option>
+                            <option value="Free Body Scan & Diet Plan">Free Body Composition & Diet Consult</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full bg-brandRed hover:bg-brandRedHover text-pureWhite font-extrabold text-sm uppercase tracking-wider py-4 rounded-xl red-glow transition-all mt-2 cursor-pointer">
+                        Confirm & Get Pass
+                    </button>
+                </form>
+            </div>
+
+            <!-- Confirmation Success State -->
+            <div id="modal-success-view" class="hidden text-center py-6">
+                <div class="w-16 h-16 rounded-2xl bg-brandRed text-pureWhite flex items-center justify-center mx-auto mb-5 shadow-md">
+                    <i data-lucide="check-circle-2" class="w-9 h-9 text-pureWhite"></i>
+                </div>
+                <h3 class="font-display font-bold text-3xl uppercase text-inkDark">PASS ACTIVATED!</h3>
+                <p id="success-summary" class="text-inkMuted text-sm mt-2 max-w-sm mx-auto leading-relaxed font-medium">
+                    Your pass is confirmed. Show your reference code at Muscle Engineer Gym reception upon arrival.
+                </p>
+                <div class="mt-6 p-4 rounded-2xl bg-softGray border-2 border-inkDark text-xs font-bold text-inkDark">
+                    Pass Reference Code: <span id="pass-code" class="text-brandRed font-mono text-base font-extrabold">MEG-4821</span>
+                </div>
+                <button onclick="closeBookingModal()" class="mt-6 w-full py-3.5 rounded-xl bg-brandRed text-pureWhite font-extrabold text-sm uppercase tracking-wider cursor-pointer">
+                    Back to Gym
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner for Class Reservations -->
+    <div id="toast-banner" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 bg-inkDark border-2 border-brandRed text-pureWhite px-5 py-4 rounded-2xl shadow-2xl">
+        <div class="w-8 h-8 rounded-lg bg-brandRed text-pureWhite flex items-center justify-center shrink-0">
+            <i data-lucide="check" class="w-5 h-5"></i>
+        </div>
+        <div>
+            <div id="toast-title" class="text-sm font-extrabold text-pureWhite">Spot Reserved</div>
+            <div id="toast-desc" class="text-xs text-gray-300">Added to your workout schedule.</div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT APPLICATION LOGIC
+    =========================================== -->
+    <script>
+        lucide.createIcons();
+
+        /* ------------------------------------------
+           1. STICKY NAVBAR & MOBILE MENU
+        ------------------------------------------- */
+        const navbar = document.getElementById('navbar');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 25) {
+                navbar.classList.add('glass-nav', 'py-2.5');
+                navbar.classList.remove('py-3.5');
+            } else {
+                navbar.classList.remove('glass-nav', 'py-2.5');
+                navbar.classList.add('py-3.5');
+            }
+        });
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        /* ------------------------------------------
+           2. TRAINING PROGRAMS DATA & FILTERING
+        ------------------------------------------- */
+        const programsData = [
+            {
+                title: "Strength & Hypertrophy",
+                category: "strength",
+                intensity: "High • 4/5",
+                duration: "60 Min",
+                icon: "dumbbell",
+                description: "Heavy calibrated barbells, competition squat racks, and plate-loaded machines built for pure muscle growth.",
+                image: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                title: "Metabolic HIIT Burn",
+                category: "conditioning",
+                intensity: "Extreme • 5/5",
+                duration: "45 Min",
+                icon: "flame",
+                description: "High-tempo sled pushes, battle ropes, rowing intervals, and kettlebell circuits designed to shred stubborn fat.",
+                image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                title: "Combat & Boxing Conditioning",
+                category: "conditioning",
+                intensity: "High • 4/5",
+                duration: "50 Min",
+                icon: "swords",
+                description: "Heavy bag striking combinations, footwork drills, and explosive rotational core power training.",
+                image: "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                title: "Steam Sauna & Mobility",
+                category: "recovery",
+                intensity: "Low • 1/5",
+                duration: "45 Min",
+                icon: "sparkles",
+                description: "Guided myofascial release, joint decompression stretching, and eucalyptus steam therapy for fast recovery.",
+                image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                title: "Powerlifting & Barbell Lab",
+                category: "strength",
+                intensity: "High • 4/5",
+                duration: "60 Min",
+                icon: "trophy",
+                description: "Master squat, bench press, and deadlift biomechanics under certified strength coaches.",
+                image: "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                title: "1-on-1 Personal Coaching",
+                category: "recovery",
+                intensity: "Custom",
+                duration: "60 Min",
+                icon: "user-check",
+                description: "Dedicated personal training, customized Bangladeshi meal plans, and weekly body measurement tracking.",
+                image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        function renderPrograms(filter = 'all') {
+            const grid = document.getElementById('programs-grid');
+            const filtered = filter === 'all' 
+                ? programsData 
+                : programsData.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(prog => `
+                <div class="group bg-pureWhite border-2 border-gray-200 hover:border-brandRed rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-inkDark">
+                        <img 
+                            src="${prog.image}" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/0F1115/DC2626?text=${encodeURIComponent(prog.title)}';"
+                            alt="${prog.title}" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                        >
+                        <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-inkDark text-pureWhite border border-pureWhite/20 text-xs font-extrabold shadow">
+                            ${prog.duration}
+                        </div>
+                        <div class="absolute bottom-4 left-6 w-11 h-11 rounded-2xl bg-brandRed text-pureWhite border-2 border-pureWhite flex items-center justify-center shadow-lg">
+                            <i data-lucide="${prog.icon}" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-brandRed mb-1">Intensity: ${prog.intensity}</div>
+                            <h3 class="font-display font-bold text-2xl uppercase text-inkDark mb-2">${prog.title}</h3>
+                            <p class="text-inkMuted text-sm leading-relaxed font-medium">${prog.description}</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <a href="#schedule" class="text-xs font-extrabold uppercase tracking-wider text-inkDark group-hover:text-brandRed transition-colors flex items-center gap-1.5">
+                                <span>View Schedule</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                            <button onclick="openBookingModal('Free Trial: ${prog.title}')" class="text-xs font-extrabold text-brandRed hover:underline cursor-pointer">
+                                Try Free
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        document.querySelectorAll('.program-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.program-tab').forEach(b => {
+                    b.classList.remove('bg-brandRed', 'text-pureWhite', 'font-extrabold');
+                    b.classList.add('bg-pureWhite', 'text-inkDark', 'font-bold');
+                });
+                btn.classList.add('bg-brandRed', 'text-pureWhite', 'font-extrabold');
+                btn.classList.remove('bg-pureWhite', 'text-inkDark', 'font-bold');
+                renderPrograms(btn.dataset.filter);
+            });
+        });
+
+        /* ------------------------------------------
+           3. INTERACTIVE WEEKLY CLASS SCHEDULE (SAT–FRI)
+        ------------------------------------------- */
+        const daysOfWeek = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+        let selectedDay = 'Sat';
+        const reservedClasses = new Set();
+
+        const scheduleData = [
+            { id: 1, day: 'Sat', time: '07:00 AM', title: 'Morning Metabolic HIIT', category: 'HIIT', trainer: 'Nadia Islam', duration: '45 min', spots: 5 },
+            { id: 2, day: 'Sat', time: '10:00 AM', title: 'Upper Body Hypertrophy', category: 'Strength', trainer: 'Tanvir Ahmed', duration: '60 min', spots: 6 },
+            { id: 3, day: 'Sat', time: '06:00 PM', title: 'Heavy Bag Boxing Conditioning', category: 'Combat', trainer: 'Rafid Hasan', duration: '50 min', spots: 4 },
+            { id: 4, day: 'Sat', time: '08:00 PM', title: 'Posture & Mobility Flow', category: 'Recovery', trainer: 'Farhana Kabir', duration: '45 min', spots: 8 },
+
+            { id: 5, day: 'Sun', time: '07:30 AM', title: 'Lower Body Squat & Leg Power', category: 'Strength', trainer: 'Tanvir Ahmed', duration: '60 min', spots: 5 },
+            { id: 6, day: 'Sun', time: '05:30 PM', title: 'Fat-Burn Turf Circuit', category: 'HIIT', trainer: 'Nadia Islam', duration: '45 min', spots: 6 },
+            { id: 7, day: 'Sun', time: '07:30 PM', title: 'Combat Core & Footwork', category: 'Combat', trainer: 'Rafid Hasan', duration: '50 min', spots: 3 },
+
+            { id: 8, day: 'Mon', time: '07:00 AM', title: 'Push / Pull Strength Engineering', category: 'Strength', trainer: 'Tanvir Ahmed', duration: '60 min', spots: 5 },
+            { id: 9, day: 'Mon', time: '06:00 PM', title: 'High-Intensity Kettlebell Burn', category: 'HIIT', trainer: 'Nadia Islam', duration: '45 min', spots: 4 },
+            { id: 10, day: 'Mon', time: '08:00 PM', title: 'Spine & Joint Recovery Lab', category: 'Recovery', trainer: 'Farhana Kabir', duration: '45 min', spots: 9 },
+
+            { id: 11, day: 'Tue', time: '07:30 AM', title: 'Deadlift & Back Thickness', category: 'Strength', trainer: 'Tanvir Ahmed', duration: '60 min', spots: 6 },
+            { id: 12, day: 'Tue', time: '06:30 PM', title: 'Technical Striking & Pad Work', category: 'Combat', trainer: 'Rafid Hasan', duration: '50 min', spots: 3 },
+
+            { id: 13, day: 'Wed', time: '07:00 AM', title: 'Athletic Conditioning Engine', category: 'HIIT', trainer: 'Nadia Islam', duration: '45 min', spots: 5 },
+            { id: 14, day: 'Wed', time: '06:00 PM', title: 'Arms, Shoulders & Core Sculpt', category: 'Strength', trainer: 'Tanvir Ahmed', duration: '60 min', spots: 7 },
+
+            { id: 15, day: 'Thu', time: '07:30 AM', title: 'Full-Body Power Endurance', category: 'HIIT', trainer: 'Nadia Islam', duration: '50 min', spots: 4 },
+            { id: 16, day: 'Thu', time: '07:00 PM', title: 'Deep Stretch & Steam Recovery', category: 'Recovery', trainer: 'Farhana Kabir', duration: '50 min', spots: 7 },
+
+            { id: 17, day: 'Fri', time: '04:30 PM', title: 'Friday Warrior Team Circuit', category: 'HIIT', trainer: 'Tanvir & Nadia', duration: '60 min', spots: 3 },
+            { id: 18, day: 'Fri', time: '06:30 PM', title: 'Boxing Sparring & Stamina', category: 'Combat', trainer: 'Rafid Hasan', duration: '50 min', spots: 4 }
+        ];
+
+        function renderDayTabs() {
+            const container = document.getElementById('day-tabs');
+            container.innerHTML = daysOfWeek.map(day => `
+                <button onclick="selectScheduleDay('${day}')" class="px-5 py-2.5 rounded-xl text-sm font-extrabold transition-all cursor-pointer ${
+                    day === selectedDay 
+                    ? 'bg-brandRed text-pureWhite shadow-md' 
+                    : 'bg-softGray text-inkDark border border-gray-200 hover:border-inkDark hover:bg-gray-200/70'
+                }">
+                    ${day}
+                </button>
+            `).join('');
+        }
+
+        function selectScheduleDay(day) {
+            selectedDay = day;
+            renderDayTabs();
+            renderSchedule();
+        }
+
+        document.getElementById('schedule-category-filter').addEventListener('change', renderSchedule);
+
+        function renderSchedule() {
+            const list = document.getElementById('schedule-list');
+            const categoryFilter = document.getElementById('schedule-category-filter').value;
+
+            const filtered = scheduleData.filter(item => {
+                const matchDay = item.day === selectedDay;
+                const matchCat = categoryFilter === 'ALL' || item.category === categoryFilter;
+                return matchDay && matchCat;
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = `
+                    <div class="bg-softGray border border-gray-200 rounded-2xl p-10 text-center">
+                        <p class="text-inkMuted text-sm font-semibold">No classes found under this filter for ${selectedDay}. Try selecting "All Classes".</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = filtered.map(item => {
+                const isReserved = reservedClasses.has(item.id);
+                const spotsLeft = isReserved ? Math.max(0, item.spots - 1) : item.spots;
+
+                return `
+                    <div class="bg-pureWhite border-2 ${isReserved ? 'border-brandRed' : 'border-gray-200'} hover:border-inkDark rounded-2xl p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+                            <div class="min-w-[115px]">
+                                <div class="font-display font-bold text-xl text-brandRed">${item.time}</div>
+                                <div class="text-xs font-bold text-inkMuted">${item.duration}</div>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <h3 class="font-display font-bold text-xl uppercase text-inkDark">${item.title}</h3>
+                                    <span class="px-2.5 py-0.5 rounded-md bg-inkDark text-pureWhite text-[11px] font-extrabold">
+                                        ${item.category}
+                                    </span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-inkMuted mt-1 font-medium">Coach: <span class="text-inkDark font-bold">${item.trainer}</span></p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between sm:justify-end gap-5 pt-3 sm:pt-0 border-t sm:border-t-0 border-gray-100">
+                            <div class="text-right">
+                                <span class="text-xs font-extrabold ${spotsLeft <= 3 ? 'text-brandRed' : 'text-inkDark'}">
+                                    ${spotsLeft} spots left
+                                </span>
+                            </div>
+
+                            <button onclick="toggleReserveSpot(${item.id}, '${item.title}', '${item.time}')" class="px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer ${
+                                isReserved 
+                                ? 'bg-inkDark text-pureWhite border-2 border-brandRed' 
+                                : 'bg-brandRed hover:bg-brandRedHover text-pureWhite'
+                            }">
+                                ${isReserved ? 'Reserved ✓' : 'Reserve Spot'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleReserveSpot(id, title, time) {
+            if (reservedClasses.has(id)) {
+                reservedClasses.delete(id);
+                showToast('Reservation Cancelled', `Removed ${title} (${time}) from your schedule.`);
+            } else {
+                reservedClasses.add(id);
+                showToast('Workout Slot Reserved', `${title} on ${selectedDay} at ${time}.`);
+            }
+            renderSchedule();
+        }
+
+        /* ------------------------------------------
+           4. INTERACTIVE BMI & MACRO CALCULATOR
+        ------------------------------------------- */
+        let calcGender = 'male';
+
+        function setCalcGender(gender) {
+            calcGender = gender;
+            const btnMale = document.getElementById('btn-male');
+            const btnFemale = document.getElementById('btn-female');
+
+            if (gender === 'male') {
+                btnMale.className = 'calc-gender-btn py-2 rounded-lg text-sm font-extrabold bg-brandRed text-pureWhite transition-all cursor-pointer';
+                btnFemale.className = 'calc-gender-btn py-2 rounded-lg text-sm font-bold text-inkMuted hover:text-inkDark transition-all cursor-pointer';
+            } else {
+                btnFemale.className = 'calc-gender-btn py-2 rounded-lg text-sm font-extrabold bg-brandRed text-pureWhite transition-all cursor-pointer';
+                btnMale.className = 'calc-gender-btn py-2 rounded-lg text-sm font-bold text-inkMuted hover:text-inkDark transition-all cursor-pointer';
+            }
+            calculateMetrics();
+        }
+
+        function calculateMetrics() {
+            const age = parseInt(document.getElementById('input-age').value);
+            const height = parseInt(document.getElementById('input-height').value);
+            const weight = parseInt(document.getElementById('input-weight').value);
+            const activity = parseFloat(document.getElementById('calc-activity').value);
+            const goal = document.getElementById('calc-goal').value;
+
+            document.getElementById('val-age').textContent = `${age} yrs`;
+            document.getElementById('val-height').textContent = `${height} cm`;
+            document.getElementById('val-weight').textContent = `${weight} kg`;
+
+            const heightMeters = height / 100;
+            const bmi = (weight / (heightMeters * heightMeters)).toFixed(1);
+            document.getElementById('res-bmi').textContent = bmi;
+
+            const statusEl = document.getElementById('res-bmi-status');
+            if (bmi < 18.5) {
+                statusEl.textContent = 'Underweight';
+            } else if (bmi < 25) {
+                statusEl.textContent = 'Optimal Athletic';
+            } else if (bmi < 30) {
+                statusEl.textContent = 'Muscular / Overweight';
+            } else {
+                statusEl.textContent = 'High Mass Range';
+            }
+
+            let bmr = (10 * weight) + (6.25 * height) - (5 * age);
+            bmr += (calcGender === 'male') ? 5 : -161;
+
+            let tdee = bmr * activity;
+            if (goal === 'cut') tdee *= 0.80;
+            if (goal === 'bulk') tdee *= 1.15;
+
+            const targetCalories = Math.round(tdee);
+
+            const proteinGrams = Math.round(weight * 2.2);
+            const fatGrams = Math.round((targetCalories * 0.27) / 9);
+            const remainingCalories = Math.max(0, targetCalories - (proteinGrams * 4) - (fatGrams * 9));
+            const carbGrams = Math.round(remainingCalories / 4);
+
+            document.getElementById('res-calories').textContent = targetCalories.toLocaleString();
+            document.getElementById('res-protein').textContent = `${proteinGrams}g`;
+            document.getElementById('res-carbs').textContent = `${carbGrams}g`;
+            document.getElementById('res-fats').textContent = `${fatGrams}g`;
+        }
+
+        /* ------------------------------------------
+           5. MEMBERSHIP BILLING CYCLE TOGGLE (৳ BDT)
+        ------------------------------------------- */
+        let currentBilling = 'monthly';
+
+        function setBillingCycle(cycle) {
+            currentBilling = cycle;
+            const btnMonthly = document.getElementById('bill-monthly');
+            const btnAnnual = document.getElementById('bill-annual');
+
+            if (cycle === 'monthly') {
+                btnMonthly.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-brandRed text-pureWhite transition-all cursor-pointer';
+                btnAnnual.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-inkDark hover:text-brandRed transition-all flex items-center gap-2 cursor-pointer';
+            } else {
+                btnAnnual.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-brandRed text-pureWhite transition-all flex items-center gap-2 cursor-pointer';
+                btnMonthly.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-inkDark hover:text-brandRed transition-all cursor-pointer';
+            }
+
+            document.querySelectorAll('.price-amount').forEach(el => {
+                const amount = el.dataset[cycle];
+                el.textContent = `৳${amount}`;
+            });
+        }
+
+        function selectPlan(planTitle) {
+            const billingLabel = currentBilling === 'annual' ? 'Annual Plan (20% Off)' : 'Monthly Plan';
+            openBookingModal(`${planTitle} — ${billingLabel}`);
+        }
+
+        /* ------------------------------------------
+           6. BOOKING MODAL & TOAST NOTIFICATIONS
+        ------------------------------------------- */
+        const modal = document.getElementById('booking-modal');
+        const formView = document.getElementById('modal-form-view');
+        const successView = document.getElementById('modal-success-view');
+
+        function openBookingModal(presetTitle = '7-Day Free Trial') {
+            formView.classList.remove('hidden');
+            successView.classList.add('hidden');
+            document.getElementById('modal-title').textContent = presetTitle.toUpperCase();
+
+            const selectEl = document.getElementById('lead-plan');
+            let matched = false;
+            for (let opt of selectEl.options) {
+                if (presetTitle.includes(opt.value)) {
+                    selectEl.value = opt.value;
+                    matched = true;
+                    break;
+                }
+            }
+            if (!matched) {
+                const customOpt = new Option(presetTitle, presetTitle, true, true);
+                selectEl.add(customOpt);
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeBookingModal();
+        });
+
+        function submitBookingForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('lead-name').value;
+            const plan = document.getElementById('lead-plan').value;
+            const randomCode = 'MEG-' + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('pass-code').textContent = randomCode;
+            document.getElementById('success-summary').textContent = 
+                `Welcome, ${name}! Your pass for "${plan}" is active. Show reference code ${randomCode} at Muscle Engineer Gym reception.`;
+
+            formView.classList.add('hidden');
+            successView.classList.remove('hidden');
+            document.getElementById('booking-form').reset();
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            document.getElementById('newsletter-msg').classList.remove('hidden');
+            e.target.reset();
+        }
+
+        let toastTimeout;
+        function showToast(title, desc) {
+            const toast = document.getElementById('toast-banner');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-desc').textContent = desc;
+
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        /* ------------------------------------------
+           7. SCROLL REVEAL OBSERVER & INITIALIZATION
+        ------------------------------------------- */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPrograms('all');
+            renderDayTabs();
+            renderSchedule();
+            calculateMetrics();
+        });
+    </script>
+</body>
+</html>
